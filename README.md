@@ -8,8 +8,8 @@
 
 ## Demo Credentials (Seeded)
 * **Admin:** `admin@gmail.com` / `123456`
-* **Tutor (Pro):** `tutor@mentorlagbe.com` / `Tutor123!`
-* **Student (Free):** `student@mentorlagbe.com` / `Student123!`
+* **Tutor (Pro):** `tutor@gmail.com` / `Tutor123!`
+* **Student (Free):** `student@gmail.com` / `Student123!`
 
 ## Key Features
 * **Role-Based Authentication & Persistent Sessions:** Sign Up / Sign In as Student or Tutor; private dashboard routes persist cleanly across page reloads without redirecting to login.
