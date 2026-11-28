@@ -121,25 +121,35 @@ export default function HomePage() {
   };
 
   useEffect(() => {
-    Promise.all([
-      apiFetch<{ tuitions: Tuition[] }>('/api/tuitions/featured').catch(() => ({ tuitions: [] })),
-      apiFetch<{
-        categories: CategoryItem[];
-        stats: HomeStats;
-        testimonials: TestimonialItem[];
-      }>('/api/tuitions/home-summary').catch(() => ({
-        categories: [],
-        stats: { students: 0, tutors: 0, courses: 0 },
-        testimonials: [],
-      })),
-    ])
-      .then(([featuredRes, summaryRes]) => {
-        setFeatured(featuredRes.tuitions);
+    let cancelled = false;
+    async function loadHomeData(retries = 1) {
+      try {
+        const [featuredRes, summaryRes] = await Promise.all([
+          apiFetch<{ tuitions: Tuition[] }>('/api/tuitions/featured'),
+          apiFetch<{
+            categories: CategoryItem[];
+            stats: HomeStats;
+            testimonials: TestimonialItem[];
+          }>('/api/tuitions/home-summary'),
+        ]);
+        if (cancelled) return;
+        setFeatured(featuredRes.tuitions || []);
         setCategories(summaryRes.categories || []);
         setStats(summaryRes.stats || { students: 0, tutors: 0, courses: 0 });
         setTestimonials(summaryRes.testimonials || []);
-      })
-      .finally(() => setLoading(false));
+        setLoading(false);
+      } catch {
+        if (retries > 0 && !cancelled) {
+          setTimeout(() => loadHomeData(retries - 1), 1500);
+        } else if (!cancelled) {
+          setLoading(false);
+        }
+      }
+    }
+    loadHomeData();
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const shouldSlideTestimonials = testimonials.length > itemsPerPage;
@@ -299,7 +309,7 @@ export default function HomePage() {
             </div>
           ) : featured.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-slate-300 p-10 text-center text-sm text-slate-500 dark:border-slate-700">
-              Loading approved tuitions... Make sure the backend server is running on port 5000.
+              No approved tuitions available right now. Please refresh in a moment.
             </div>
           ) : (
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -623,7 +633,16 @@ export default function HomePage() {
             </div>
 
             {/* Testimonials Carousel (Live from Database) */}
-            {testimonials.length === 0 ? (
+            {loading ? (
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+                {[1, 2, 3].map((i) => (
+                  <div
+                    key={i}
+                    className="h-56 animate-pulse rounded-2xl border border-slate-100 bg-white dark:border-slate-800 dark:bg-slate-900"
+                  />
+                ))}
+              </div>
+            ) : testimonials.length === 0 ? (
               <div className="mx-auto max-w-lg rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900">
                 No student reviews in the database yet.
               </div>
