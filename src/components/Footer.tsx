@@ -113,7 +113,7 @@ export function Footer() {
         </div>
 
         <div className="mt-10 border-t border-slate-200 pt-6 text-center text-sm text-slate-500 dark:border-slate-800 dark:text-slate-400">
-          © {new Date().getFullYear()} MentorLagbe. All rights reserved.
+          © 2026 MentorLagbe. All rights reserved.
         </div>
       </div>
     </footer>
