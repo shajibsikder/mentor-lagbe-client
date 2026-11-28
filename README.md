@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MentorLagbe — Smart Tuition & Mentorship Platform (Client)
 
-## Getting Started
+**MentorLagbe** is a full-stack role-based EdTech platform built with **Next.js (App Router)**, **Tailwind CSS**, **Express.js**, **MongoDB**, **JWT**, **ImgBB**, and **Stripe**. It connects qualified Tutors offering subject-wise tuition batches or 1-on-1 mentorship with Students looking for personalized academic guidance, while Admins moderate listings, user roles, and Stripe subscription payments.
 
-First, run the development server:
+## Live URL
+* **Live Site:** `<Add your Vercel Live URL after deployment>`
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Demo Credentials (Seeded)
+* **Admin:** `admin@mentorlagbe.com` / `Admin123!`
+* **Tutor (Pro):** `tutor@mentorlagbe.com` / `Tutor123!`
+* **Student (Free):** `student@mentorlagbe.com` / `Student123!`
+
+## Key Features
+* **Role-Based Authentication & Persistent Sessions:** Sign Up / Sign In as Student or Tutor; private dashboard routes persist cleanly across page reloads without redirecting to login.
+* **Server-Side Search, Filter & Pagination:** Search tuitions by title/subject and filter by Subject, Class Level, and Mode (Online/Offline) with MongoDB `.skip()` & `.limit()` pagination.
+* **Role-Restricted Application Flow:** Only Students can apply for tuitions (duplicate applications prevented); Tutors & Admins see a clear role notice.
+* **Student Dashboard:** Overview stats, My Applications (cancel pending applications), Saved Tuitions (bookmarks), and 1–5 star Reviews for accepted tuitions.
+* **Tutor Dashboard:** Overview stats, Post a Tuition with ImgBB banner upload (Free: max 2 posts, Pro: unlimited), My Tuitions full CRUD (edit, delete, toggle Active/Closed), and Manage Applicants (Accept/Reject).
+* **Admin Dashboard:** Platform overview & Stripe revenue stats, User Role Management, Tuition Approval Flow (Approve/Reject), and Stripe Transaction History.
+* **Stripe Pro Plans:** Pro Student ($10) & Pro Tutor ($15) Checkout integration with `/payment/success` & `/payment/cancel`.
+* **UI & UX:** Dark/Light theme toggle, custom `loading.tsx` skeletons, custom `not-found.tsx` & `error.tsx`, and `sonner` toast notifications.
+
+## Environment Variables (`.env.local`)
+```env
+NEXT_PUBLIC_API_URL=http://localhost:5000
+NEXT_PUBLIC_IMGBB_API_KEY=your_imgbb_api_key
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## NPM Packages Used
+* `next`, `react`, `react-dom`
+* `tailwindcss`, `@tailwindcss/turbopack`
+* `lucide-react` (Icons)
+* `sonner` (Toast notifications)
+* `typescript`, `eslint`, `eslint-config-next`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Running Locally
+```bash
+npm install
+npm run dev
+```
