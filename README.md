@@ -1,41 +1,30 @@
-# MentorLagbe — Smart Tuition & Mentorship Platform (Client)
+# MentorLagbe (Client)
 
-**MentorLagbe** is a full-stack role-based EdTech platform built with **Next.js (App Router)**, **Tailwind CSS**, **Express.js**, **MongoDB**, **JWT**, **ImgBB**, and **Stripe**. It connects qualified Tutors offering subject-wise tuition batches or 1-on-1 mentorship with Students looking for personalized academic guidance, while Admins moderate listings, user roles, and Stripe subscription payments.
+MentorLagbe is a tuition finder and booking web app. Students can search tuitions, apply for classes, and upgrade to a pro plan. Tutors can post tuition batches and manage student applications. Admins can approve tuitions, manage users, and view payments.
 
 ## Live URL
-* **Live Site:** https://mentor-lagbe-client-rv6j.vercel.app
-* **Backend API:** https://mentor-lagbe-server-three-weld.vercel.app
+- Live Site: https://mentor-lagbe-client-rv6j.vercel.app
+- Server API: https://mentor-lagbe-server-three-weld.vercel.app
 
-## Demo Credentials (Seeded)
-* **Admin:** `admin@gmail.com` / `123456`
-* **Tutor (Pro):** `tutor@gmail.com` / `Tutor123!`
-* **Student (Free):** `student@gmail.com` / `Student123!`
+## Admin Credentials
+- Admin Email: `admin@gmail.com`
+- Admin Password: `123456`
+- Tutor Email: `tutor@gmail.com` / `Tutor123!`
+- Student Email: `student@gmail.com` / `Student123!`
 
 ## Key Features
-* **Role-Based Authentication & Persistent Sessions:** Sign Up / Sign In as Student or Tutor; private dashboard routes persist cleanly across page reloads without redirecting to login.
-* **Server-Side Search, Filter & Pagination:** Search tuitions by title/subject and filter by Subject, Class Level, and Mode (Online/Offline) with MongoDB `.skip()` & `.limit()` pagination.
-* **Role-Restricted Application Flow:** Only Students can apply for tuitions (duplicate applications prevented); Tutors & Admins see a clear role notice.
-* **Student Dashboard:** Overview stats, My Applications (cancel pending applications), Saved Tuitions (bookmarks), and 1–5 star Reviews for accepted tuitions.
-* **Tutor Dashboard:** Overview stats, Post a Tuition with ImgBB banner upload (Free: max 2 posts, Pro: unlimited), My Tuitions full CRUD (edit, delete, toggle Active/Closed), and Manage Applicants (Accept/Reject).
-* **Admin Dashboard:** Platform overview & Stripe revenue stats, User Role Management, Tuition Approval Flow (Approve/Reject), and Stripe Transaction History.
-* **Stripe Pro Plans:** Pro Student ($10) & Pro Tutor ($15) Checkout integration with `/payment/success` & `/payment/cancel`.
-* **UI & UX:** Dark/Light theme toggle, custom `loading.tsx` skeletons, custom `not-found.tsx` & `error.tsx`, and `sonner` toast notifications.
-
-## Environment Variables (`.env.local`)
-```env
-NEXT_PUBLIC_API_URL=http://localhost:5000
-NEXT_PUBLIC_IMGBB_API_KEY=your_imgbb_api_key
-```
+- Sign up, login, and Google login with student, tutor, and admin roles
+- Search and filter tuitions by subject, class level, and mode with pagination
+- Student dashboard to track applications, save tuitions, and give reviews
+- Tutor dashboard to post, edit, delete tuitions and accept or reject applicants
+- Admin dashboard to manage users, approve or reject tuitions, and check payments
+- Profile update with ImgBB image upload
+- Stripe checkout for Student Pro ($10) and Tutor Pro ($15) plans
+- Dark and light theme toggle
 
 ## NPM Packages Used
-* `next`, `react`, `react-dom`
-* `tailwindcss`, `@tailwindcss/turbopack`
-* `lucide-react` (Icons)
-* `sonner` (Toast notifications)
-* `typescript`, `eslint`, `eslint-config-next`
-
-## Running Locally
-```bash
-npm install
-npm run dev
-```
+- `next`, `react`, `react-dom`
+- `tailwindcss`
+- `lucide-react`
+- `sonner`
+- `typescript`, `eslint`
