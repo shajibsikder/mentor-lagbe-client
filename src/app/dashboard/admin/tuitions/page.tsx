@@ -78,7 +78,7 @@ export default function AdminTuitionsPage() {
                       <p className="text-xs text-slate-500">{t.tutorEmail}</p>
                     </td>
                     <td className="px-5 py-4 text-slate-600 dark:text-slate-300">
-                      {t.subject} • ৳{t.monthlyFee}
+                      {t.subject} • ${t.monthlyFee}
                     </td>
                     <td className="px-5 py-4">
                       <span
@@ -95,13 +95,15 @@ export default function AdminTuitionsPage() {
                     </td>
                     <td className="px-5 py-4">
                       <div className="flex justify-end gap-2">
-                        <button
-                          onClick={() => handleApproval(t._id, 'approved')}
-                          disabled={t.approvalStatus === 'approved'}
-                          className="inline-flex items-center gap-1 rounded-lg bg-emerald-50 px-2.5 py-1.5 text-xs font-semibold text-emerald-700 hover:bg-emerald-100 disabled:opacity-40 dark:bg-emerald-950/60 dark:text-emerald-300"
-                        >
-                          <Check className="h-3.5 w-3.5" /> Approve
-                        </button>
+                        {t.approvalStatus !== 'rejected' && (
+                          <button
+                            onClick={() => handleApproval(t._id, 'approved')}
+                            disabled={t.approvalStatus === 'approved'}
+                            className="inline-flex items-center gap-1 rounded-lg bg-emerald-50 px-2.5 py-1.5 text-xs font-semibold text-emerald-700 hover:bg-emerald-100 disabled:opacity-40 dark:bg-emerald-950/60 dark:text-emerald-300"
+                          >
+                            <Check className="h-3.5 w-3.5" /> Approve
+                          </button>
+                        )}
                         <button
                           onClick={() => handleApproval(t._id, 'rejected')}
                           disabled={t.approvalStatus === 'rejected'}

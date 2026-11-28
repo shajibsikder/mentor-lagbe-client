@@ -25,7 +25,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   useEffect(() => {
-    // Only redirect after auth state finishes loading (prevents redirect on reload!)
+    // Wait for auth loading before redirect
     if (!loading && !user) {
       router.replace('/sign-in');
     }

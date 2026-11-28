@@ -121,7 +121,7 @@ export default function MyTuitionsPage() {
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium">Monthly Fee (BDT)</label>
+              <label className="mb-1 block text-xs font-medium">Monthly Fee (USD)</label>
               <input
                 type="number"
                 required
@@ -187,7 +187,7 @@ export default function MyTuitionsPage() {
                       {t.title}
                     </td>
                     <td className="px-5 py-4 text-slate-600 dark:text-slate-300">{t.subject}</td>
-                    <td className="px-5 py-4 font-medium">৳{t.monthlyFee}</td>
+                    <td className="px-5 py-4 font-medium">${t.monthlyFee}</td>
                     <td className="px-5 py-4">
                       <span
                         className={`rounded-full px-2.5 py-1 text-xs font-semibold capitalize ${

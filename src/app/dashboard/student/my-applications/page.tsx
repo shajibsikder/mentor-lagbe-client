@@ -74,7 +74,7 @@ export default function MyApplicationsPage() {
                     </td>
                     <td className="px-5 py-4 text-slate-600 dark:text-slate-300">{app.tutorEmail}</td>
                     <td className="px-5 py-4 font-medium text-slate-900 dark:text-white">
-                      ৳{app.monthlyFee}
+                      ${app.monthlyFee}
                     </td>
                     <td className="px-5 py-4 text-slate-500">
                       {new Date(app.appliedAt).toLocaleDateString()}

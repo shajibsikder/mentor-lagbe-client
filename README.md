@@ -7,7 +7,7 @@
 * **Backend API:** https://mentor-lagbe-server-three-weld.vercel.app
 
 ## Demo Credentials (Seeded)
-* **Admin:** `admin@mentorlagbe.com` / `Admin123!`
+* **Admin:** `admin@gmail.com` / `123456`
 * **Tutor (Pro):** `tutor@mentorlagbe.com` / `Tutor123!`
 * **Student (Free):** `student@mentorlagbe.com` / `Student123!`
 

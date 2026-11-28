@@ -10,7 +10,6 @@ import {
   Sun,
   Moon,
   LayoutDashboard,
-  UserCog,
   LogOut,
 } from 'lucide-react';
 import { toast } from 'sonner';
@@ -41,16 +40,15 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/90 backdrop-blur-md dark:border-slate-800 dark:bg-slate-950/90">
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#082f4d]/95 text-white backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Brand Logo */}
-        <Link href="/" className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-600 text-white shadow-sm">
-            <GraduationCap className="h-5 w-5" />
-          </div>
-          <span className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
-            Mentor<span className="text-indigo-600 dark:text-indigo-400">Lagbe</span>
-          </span>
+        <Link href="/" className="flex items-center gap-2">
+          <img
+            src="/mentor-logo.png"
+            alt="MentorLagbe"
+            className="h-9 w-auto object-contain"
+          />
         </Link>
 
         {/* Desktop Links */}
@@ -63,8 +61,8 @@ export function Navbar() {
                 href={link.href}
                 className={`text-sm font-medium transition-colors ${
                   active
-                    ? 'text-indigo-600 dark:text-indigo-400'
-                    : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
+                    ? 'text-emerald-400'
+                    : 'text-slate-200 hover:text-white'
                 }`}
               >
                 {link.label}
@@ -78,47 +76,25 @@ export function Navbar() {
           <button
             onClick={toggleTheme}
             aria-label="Toggle theme"
-            className="rounded-lg border border-slate-200 p-2 text-slate-600 transition hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+            className="rounded-lg border border-white/20 p-2 text-slate-200 transition hover:bg-white/10"
           >
             {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
 
           {loading ? (
-            <div className="h-9 w-32 animate-pulse rounded-lg bg-slate-200 dark:bg-slate-800" />
+            <div className="h-9 w-32 animate-pulse rounded-lg bg-white/10" />
           ) : user ? (
             <div className="flex items-center gap-3">
               <Link
                 href={dashboardHref}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-50 px-3 py-1.5 text-sm font-medium text-indigo-700 transition hover:bg-indigo-100 dark:bg-indigo-950/60 dark:text-indigo-300 dark:hover:bg-indigo-900/60"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500/20 px-3 py-1.5 text-sm font-medium text-emerald-300 transition hover:bg-emerald-500/30"
               >
                 <LayoutDashboard className="h-4 w-4" />
                 Dashboard
               </Link>
-              <Link
-                href="/dashboard/profile"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
-              >
-                <UserCog className="h-4 w-4" />
-                Profile
-              </Link>
-              <div className="flex items-center gap-2 border-l border-slate-200 pl-3 dark:border-slate-700">
-                <img
-                  src={user.image || 'https://i.ibb.co/4pDNDk1/avatar.png'}
-                  alt={user.name}
-                  className="h-8 w-8 rounded-full border border-slate-200 object-cover dark:border-slate-700"
-                />
-                <div className="leading-tight">
-                  <p className="max-w-[110px] truncate text-xs font-semibold text-slate-900 dark:text-white">
-                    {user.name}
-                  </p>
-                  <span className="inline-block rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-indigo-600 dark:bg-slate-800 dark:text-indigo-400">
-                    {user.role}
-                  </span>
-                </div>
-              </div>
               <button
                 onClick={handleLogout}
-                className="inline-flex items-center gap-1 rounded-lg bg-rose-50 px-3 py-1.5 text-sm font-medium text-rose-600 transition hover:bg-rose-100 dark:bg-rose-950/50 dark:text-rose-400 dark:hover:bg-rose-900/50"
+                className="inline-flex items-center gap-1 rounded-lg bg-rose-500/20 px-3 py-1.5 text-sm font-medium text-rose-300 transition hover:bg-rose-500/30"
               >
                 <LogOut className="h-4 w-4" />
                 Sign Out
@@ -128,13 +104,13 @@ export function Navbar() {
             <div className="flex items-center gap-2.5">
               <Link
                 href="/sign-in"
-                className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+                className="rounded-lg border border-emerald-400/60 px-4 py-1.5 text-sm font-medium text-emerald-300 transition hover:bg-emerald-500/20"
               >
                 Sign In
               </Link>
               <Link
                 href="/sign-up"
-                className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-indigo-700"
+                className="rounded-lg bg-emerald-500 px-4 py-1.5 text-sm font-medium text-white shadow-sm transition hover:bg-emerald-600"
               >
                 Sign Up
               </Link>
@@ -147,14 +123,14 @@ export function Navbar() {
           <button
             onClick={toggleTheme}
             aria-label="Toggle theme"
-            className="rounded-lg border border-slate-200 p-2 text-slate-600 dark:border-slate-700 dark:text-slate-300"
+            className="rounded-lg border border-white/20 p-2 text-slate-200"
           >
             {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Toggle menu"
-            className="rounded-lg border border-slate-200 p-2 text-slate-700 dark:border-slate-700 dark:text-slate-200"
+            className="rounded-lg border border-white/20 p-2 text-white"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -163,30 +139,37 @@ export function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="border-t border-slate-200 bg-white px-4 py-4 dark:border-slate-800 dark:bg-slate-950 md:hidden">
-          <div className="flex flex-col gap-3">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileOpen(false)}
-                className="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"
-              >
-                {link.label}
-              </Link>
-            ))}
+        <div className="border-t border-white/10 bg-[#082f4d] px-4 py-4 text-white md:hidden">
+          <div className="flex flex-col gap-2">
+            {navLinks.map((link) => {
+              const active = pathname === link.href;
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMobileOpen(false)}
+                  className={`rounded-lg px-3 py-2 text-sm font-medium transition ${
+                    active
+                      ? 'bg-white/10 text-emerald-400'
+                      : 'text-slate-200 hover:bg-white/10 hover:text-white'
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
 
             {user ? (
               <>
-                <div className="my-1 flex items-center gap-3 rounded-lg bg-slate-50 p-3 dark:bg-slate-900">
+                <div className="my-1 flex items-center gap-3 rounded-lg border border-white/10 bg-white/10 p-3">
                   <img
                     src={user.image || 'https://i.ibb.co/4pDNDk1/avatar.png'}
                     alt={user.name}
-                    className="h-10 w-10 rounded-full object-cover"
+                    className="h-10 w-10 rounded-full border border-white/20 object-cover"
                   />
                   <div>
-                    <p className="text-sm font-semibold text-slate-900 dark:text-white">{user.name}</p>
-                    <p className="text-xs uppercase text-indigo-600 dark:text-indigo-400">
+                    <p className="text-sm font-semibold text-white">{user.name}</p>
+                    <p className="text-xs uppercase text-emerald-300">
                       {user.role} • {user.plan}
                     </p>
                   </div>
@@ -194,37 +177,37 @@ export function Navbar() {
                 <Link
                   href={dashboardHref}
                   onClick={() => setMobileOpen(false)}
-                  className="rounded-lg bg-indigo-50 px-3 py-2 text-sm font-medium text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300"
+                  className="rounded-lg bg-emerald-500/20 px-3 py-2 text-sm font-medium text-emerald-300 transition hover:bg-emerald-500/30"
                 >
                   Dashboard
                 </Link>
                 <Link
                   href="/dashboard/profile"
                   onClick={() => setMobileOpen(false)}
-                  className="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"
+                  className="rounded-lg px-3 py-2 text-sm font-medium text-slate-200 transition hover:bg-white/10 hover:text-white"
                 >
                   Update Profile
                 </Link>
                 <button
                   onClick={handleLogout}
-                  className="rounded-lg bg-rose-50 px-3 py-2 text-left text-sm font-medium text-rose-600 dark:bg-rose-950/50 dark:text-rose-400"
+                  className="rounded-lg bg-rose-500/20 px-3 py-2 text-left text-sm font-medium text-rose-300 transition hover:bg-rose-500/30"
                 >
                   Sign Out
                 </button>
               </>
             ) : (
-              <div className="mt-2 flex gap-2">
+              <div className="mt-2 flex gap-2.5 border-t border-white/10 pt-3">
                 <Link
                   href="/sign-in"
                   onClick={() => setMobileOpen(false)}
-                  className="flex-1 rounded-lg border border-slate-300 py-2 text-center text-sm font-medium text-slate-700 dark:border-slate-700 dark:text-slate-200"
+                  className="flex-1 rounded-lg border border-emerald-400/60 py-2 text-center text-sm font-medium text-emerald-300 transition hover:bg-emerald-500/20"
                 >
                   Sign In
                 </Link>
                 <Link
                   href="/sign-up"
                   onClick={() => setMobileOpen(false)}
-                  className="flex-1 rounded-lg bg-indigo-600 py-2 text-center text-sm font-medium text-white"
+                  className="flex-1 rounded-lg bg-emerald-500 py-2 text-center text-sm font-medium text-white shadow-sm transition hover:bg-emerald-600"
                 >
                   Sign Up
                 </Link>

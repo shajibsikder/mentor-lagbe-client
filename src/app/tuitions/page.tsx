@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useCallback, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { Search, SlidersHorizontal, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Search, ChevronLeft, ChevronRight } from 'lucide-react';
 import { apiFetch } from '@/lib/api';
 import { Tuition } from '@/types';
 import { TuitionCard } from '@/components/TuitionCard';
@@ -10,16 +10,23 @@ import { TuitionCard } from '@/components/TuitionCard';
 function BrowseTuitionsContent() {
   const searchParams = useSearchParams();
   const initialSearch = searchParams.get('search') || '';
+  const initialSubject = searchParams.get('subject') || 'all';
 
   const [tuitions, setTuitions] = useState<Tuition[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState(initialSearch);
-  const [subject, setSubject] = useState('all');
+  const [subject, setSubject] = useState(initialSubject);
   const [classLevel, setClassLevel] = useState('all');
   const [mode, setMode] = useState('all');
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [total, setTotal] = useState(0);
+
+  useEffect(() => {
+    setSearch(searchParams.get('search') || '');
+    setSubject(searchParams.get('subject') || 'all');
+    setPage(1);
+  }, [searchParams]);
 
   const fetchTuitions = useCallback(async () => {
     setLoading(true);
@@ -30,7 +37,7 @@ function BrowseTuitionsContent() {
         classLevel,
         mode,
         page: String(page),
-        limit: '6',
+        limit: '8',
       });
       const res = await apiFetch<{
         tuitions: Tuition[];
@@ -131,37 +138,27 @@ function BrowseTuitionsContent() {
           <option value="University / Beginner">University / Beginner</option>
         </select>
 
-        <div className="flex gap-2">
-          <select
-            value={mode}
-            onChange={(e) => {
-              setMode(e.target.value);
-              setPage(1);
-            }}
-            className="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-700 outline-none focus:border-indigo-600 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200"
-          >
-            <option value="all">All Modes</option>
-            <option value="Online">Online</option>
-            <option value="Offline">Offline</option>
-          </select>
-          <button
-            type="button"
-            onClick={resetFilters}
-            title="Reset Filters"
-            className="inline-flex items-center justify-center rounded-lg border border-slate-300 px-3 text-slate-600 transition hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
-          >
-            <SlidersHorizontal className="h-4 w-4" />
-          </button>
-        </div>
+        <select
+          value={mode}
+          onChange={(e) => {
+            setMode(e.target.value);
+            setPage(1);
+          }}
+          className="rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-700 outline-none focus:border-indigo-600 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200"
+        >
+          <option value="all">All Modes</option>
+          <option value="Online">Online</option>
+          <option value="Offline">Offline</option>
+        </select>
       </form>
 
       {/* Results Grid */}
       {loading ? (
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {[1, 2, 3, 4, 5, 6].map((i) => (
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {[1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
             <div
               key={i}
-              className="h-80 animate-pulse rounded-2xl border border-slate-200 bg-slate-100 dark:border-slate-800 dark:bg-slate-900"
+              className="h-72 animate-pulse rounded-xl border border-slate-200 bg-slate-100 dark:border-slate-800 dark:bg-slate-900"
             />
           ))}
         </div>
@@ -179,7 +176,7 @@ function BrowseTuitionsContent() {
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {tuitions.map((t) => (
             <TuitionCard key={t._id} tuition={t} />
           ))}

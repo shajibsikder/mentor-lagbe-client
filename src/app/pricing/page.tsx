@@ -1,9 +1,10 @@
 'use client';
 
+import Link from 'next/link';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
-import { Check, CreditCard, Sparkles } from 'lucide-react';
+import { Check, CreditCard, Sparkles, X } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { apiFetch } from '@/lib/api';
 
@@ -36,95 +37,170 @@ export default function PricingPage() {
   };
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6 lg:px-8">
-      <div className="mb-12 text-center">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">
-          <Sparkles className="h-3.5 w-3.5" />
-          MentorLagbe Pro Plans
-        </span>
-        <h1 className="mt-4 text-3xl font-extrabold text-slate-900 sm:text-4xl dark:text-white">
-          Upgrade Your Learning &amp; Teaching Experience
-        </h1>
-        <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-          One-time upgrade powered by Stripe Checkout
-        </p>
-      </div>
-
-      <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
-        {/* Pro Student */}
-        <div className="flex flex-col rounded-2xl border border-slate-200 bg-white p-8 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-          <span className="w-fit rounded-full bg-sky-50 px-3 py-1 text-xs font-semibold text-sky-700 dark:bg-sky-950/60 dark:text-sky-300">
-            Pro Student
-          </span>
-          <h2 className="mt-4 text-2xl font-bold text-slate-900 dark:text-white">Pro Student Plan</h2>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-            Ideal for active learners applying to multiple batches
+    <div className="min-h-screen bg-[#d8ece7] py-14 dark:bg-slate-950 sm:py-20">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="mb-12 text-center">
+          <h1 className="text-3xl font-extrabold text-slate-900 sm:text-4xl dark:text-white">
+            Flexible Pricing
+          </h1>
+          <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
+            Get started for free, upgrade later in our application.
           </p>
-          <div className="mt-6 flex items-baseline gap-1">
-            <span className="text-4xl font-extrabold text-slate-900 dark:text-white">$10</span>
-            <span className="text-sm text-slate-500">USD</span>
-          </div>
-          <ul className="mt-6 space-y-3 text-sm text-slate-600 dark:text-slate-300">
-            <li className="flex items-center gap-2">
-              <Check className="h-4 w-4 text-emerald-500" /> Unlimited tuition bookmarks (Free: 5)
-            </li>
-            <li className="flex items-center gap-2">
-              <Check className="h-4 w-4 text-emerald-500" /> Priority booking visibility
-            </li>
-            <li className="flex items-center gap-2">
-              <Check className="h-4 w-4 text-emerald-500" /> Pro Student badge on profile
-            </li>
-          </ul>
-          <button
-            disabled={loadingPlan === 'student_pro' || (user?.role === 'student' && user?.plan === 'pro')}
-            onClick={() => handleSubscribe('student_pro')}
-            className="mt-8 flex w-full items-center justify-center gap-2 rounded-xl border border-indigo-600 py-3 text-sm font-semibold text-indigo-600 transition hover:bg-indigo-50 disabled:opacity-50 dark:text-indigo-400 dark:hover:bg-indigo-950/50"
-          >
-            <CreditCard className="h-4 w-4" />
-            {user?.role === 'student' && user?.plan === 'pro'
-              ? 'Already Pro'
-              : loadingPlan === 'student_pro'
-              ? 'Redirecting to Stripe...'
-              : 'Subscribe with Stripe ($10)'}
-          </button>
         </div>
 
-        {/* Pro Tutor */}
-        <div className="flex flex-col rounded-2xl border-2 border-indigo-600 bg-white p-8 shadow-md dark:bg-slate-900">
-          <span className="w-fit rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">
-            Pro Tutor
-          </span>
-          <h2 className="mt-4 text-2xl font-bold text-slate-900 dark:text-white">Pro Tutor Plan</h2>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-            Unlock unlimited tuition posts &amp; verified tutor badge
-          </p>
-          <div className="mt-6 flex items-baseline gap-1">
-            <span className="text-4xl font-extrabold text-slate-900 dark:text-white">$15</span>
-            <span className="text-sm text-slate-500">USD</span>
+        <div className="grid grid-cols-1 gap-7 md:grid-cols-3">
+          {/* 1. Basic Plan */}
+          <div className="flex flex-col justify-between rounded-xl bg-white p-8 shadow-sm transition hover:shadow-md dark:border dark:border-slate-800 dark:bg-slate-900">
+            <div>
+              <h3 className="text-center text-lg font-bold uppercase tracking-wider text-slate-800 dark:text-white">
+                Basic
+              </h3>
+              <div className="mx-auto mt-2 h-1 w-8 rounded bg-sky-500" />
+              <div className="mt-6 flex items-baseline justify-center gap-1">
+                <span className="text-xl font-bold text-slate-900 dark:text-white">$</span>
+                <span className="text-4xl font-extrabold text-slate-900 dark:text-white">0</span>
+                <span className="text-xs text-slate-500 dark:text-slate-400">USD /Free</span>
+              </div>
+
+              <div className="mt-8 space-y-0 text-xs">
+                <div className="flex items-center gap-2.5 border-b border-slate-100 py-3 text-slate-600 dark:border-slate-800 dark:text-slate-300">
+                  <Check className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
+                  <span>Browse &amp; filter verified tuitions</span>
+                </div>
+                <div className="flex items-center gap-2.5 border-b border-slate-100 py-3 text-slate-600 dark:border-slate-800 dark:text-slate-300">
+                  <Check className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
+                  <span>Apply to tuition batches</span>
+                </div>
+                <div className="flex items-center gap-2.5 border-b border-slate-100 py-3 text-slate-600 dark:border-slate-800 dark:text-slate-300">
+                  <Check className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
+                  <span>Post up to 2 tuitions (Free Tutor)</span>
+                </div>
+                <div className="flex items-center gap-2.5 border-b border-slate-100 py-3 text-slate-600 dark:border-slate-800 dark:text-slate-300">
+                  <Check className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
+                  <span>Bookmark up to 5 tuitions (Free Student)</span>
+                </div>
+                <div className="flex items-center gap-2.5 py-3 text-slate-400 dark:text-slate-500">
+                  <X className="h-3.5 w-3.5 shrink-0 text-rose-400" />
+                  <span>Unlimited posts &amp; bookmarks</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-8 flex justify-center">
+              <Link
+                href="/tuitions"
+                className="rounded border border-slate-700 px-7 py-2 text-xs font-semibold text-slate-800 transition hover:bg-slate-900 hover:text-white dark:border-slate-400 dark:text-slate-200 dark:hover:bg-white dark:hover:text-slate-900"
+              >
+                Get Started
+              </Link>
+            </div>
           </div>
-          <ul className="mt-6 space-y-3 text-sm text-slate-600 dark:text-slate-300">
-            <li className="flex items-center gap-2">
-              <Check className="h-4 w-4 text-emerald-500" /> Unlimited tuition posts (Free: max 2)
-            </li>
-            <li className="flex items-center gap-2">
-              <Check className="h-4 w-4 text-emerald-500" /> Verified Tutor checkmark on listings
-            </li>
-            <li className="flex items-center gap-2">
-              <Check className="h-4 w-4 text-emerald-500" /> Priority admin moderation
-            </li>
-          </ul>
-          <button
-            disabled={loadingPlan === 'tutor_pro' || (user?.role === 'tutor' && user?.plan === 'pro')}
-            onClick={() => handleSubscribe('tutor_pro')}
-            className="mt-8 flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:opacity-50"
-          >
-            <CreditCard className="h-4 w-4" />
-            {user?.role === 'tutor' && user?.plan === 'pro'
-              ? 'Already Pro'
-              : loadingPlan === 'tutor_pro'
-              ? 'Redirecting to Stripe...'
-              : 'Subscribe with Stripe ($15)'}
-          </button>
+
+          {/* 2. Pro Student */}
+          <div className="flex flex-col justify-between rounded-xl bg-white p-8 shadow-sm transition hover:shadow-md dark:border dark:border-slate-800 dark:bg-slate-900">
+            <div>
+              <h3 className="text-center text-lg font-bold uppercase tracking-wider text-slate-800 dark:text-white">
+                Pro Student
+              </h3>
+              <div className="mx-auto mt-2 h-1 w-8 rounded bg-sky-500" />
+              <div className="mt-6 flex items-baseline justify-center gap-1">
+                <span className="text-xl font-bold text-slate-900 dark:text-white">$</span>
+                <span className="text-4xl font-extrabold text-slate-900 dark:text-white">10</span>
+                <span className="text-xs text-slate-500 dark:text-slate-400">USD /one-time</span>
+              </div>
+
+              <div className="mt-8 space-y-0 text-xs">
+                <div className="flex items-center gap-2.5 border-b border-slate-100 py-3 text-slate-600 dark:border-slate-800 dark:text-slate-300">
+                  <Check className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
+                  <span>Unlimited tuition bookmarks (Free: 5)</span>
+                </div>
+                <div className="flex items-center gap-2.5 border-b border-slate-100 py-3 text-slate-600 dark:border-slate-800 dark:text-slate-300">
+                  <Check className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
+                  <span>Priority booking visibility</span>
+                </div>
+                <div className="flex items-center gap-2.5 border-b border-slate-100 py-3 text-slate-600 dark:border-slate-800 dark:text-slate-300">
+                  <Check className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
+                  <span>Pro Student badge on profile</span>
+                </div>
+                <div className="flex items-center gap-2.5 border-b border-slate-100 py-3 text-slate-600 dark:border-slate-800 dark:text-slate-300">
+                  <Check className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
+                  <span>Review accepted tuition batches</span>
+                </div>
+                <div className="flex items-center gap-2.5 py-3 text-slate-600 dark:text-slate-300">
+                  <Check className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
+                  <span>One-time Stripe Checkout upgrade</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-8 flex justify-center">
+              <button
+                type="button"
+                disabled={loadingPlan === 'student_pro' || (user?.role === 'student' && user?.plan === 'pro')}
+                onClick={() => handleSubscribe('student_pro')}
+                className="rounded border border-slate-700 px-7 py-2 text-xs font-semibold text-slate-800 transition hover:bg-slate-900 hover:text-white disabled:opacity-50 dark:border-slate-400 dark:text-slate-200 dark:hover:bg-white dark:hover:text-slate-900"
+              >
+                {user?.role === 'student' && user?.plan === 'pro'
+                  ? 'Active Plan'
+                  : loadingPlan === 'student_pro'
+                  ? 'Redirecting...'
+                  : 'Upgrade Now'}
+              </button>
+            </div>
+          </div>
+
+          {/* 3. Pro Tutor */}
+          <div className="flex flex-col justify-between rounded-xl bg-white p-8 shadow-sm transition hover:shadow-md dark:border dark:border-slate-800 dark:bg-slate-900">
+            <div>
+              <h3 className="text-center text-lg font-bold uppercase tracking-wider text-slate-800 dark:text-white">
+                Pro Tutor
+              </h3>
+              <div className="mx-auto mt-2 h-1 w-8 rounded bg-sky-500" />
+              <div className="mt-6 flex items-baseline justify-center gap-1">
+                <span className="text-xl font-bold text-slate-900 dark:text-white">$</span>
+                <span className="text-4xl font-extrabold text-slate-900 dark:text-white">15</span>
+                <span className="text-xs text-slate-500 dark:text-slate-400">USD /one-time</span>
+              </div>
+
+              <div className="mt-8 space-y-0 text-xs">
+                <div className="flex items-center gap-2.5 border-b border-slate-100 py-3 text-slate-600 dark:border-slate-800 dark:text-slate-300">
+                  <Check className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
+                  <span>Unlimited tuition posts (Free: max 2)</span>
+                </div>
+                <div className="flex items-center gap-2.5 border-b border-slate-100 py-3 text-slate-600 dark:border-slate-800 dark:text-slate-300">
+                  <Check className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
+                  <span>Pro Tutor badge on profile</span>
+                </div>
+                <div className="flex items-center gap-2.5 border-b border-slate-100 py-3 text-slate-600 dark:border-slate-800 dark:text-slate-300">
+                  <Check className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
+                  <span>Manage student applications (Accept/Reject)</span>
+                </div>
+                <div className="flex items-center gap-2.5 border-b border-slate-100 py-3 text-slate-600 dark:border-slate-800 dark:text-slate-300">
+                  <Check className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
+                  <span>Priority admin moderation</span>
+                </div>
+                <div className="flex items-center gap-2.5 py-3 text-slate-600 dark:text-slate-300">
+                  <Check className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
+                  <span>One-time Stripe Checkout upgrade</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-8 flex justify-center">
+              <button
+                type="button"
+                disabled={loadingPlan === 'tutor_pro' || (user?.role === 'tutor' && user?.plan === 'pro')}
+                onClick={() => handleSubscribe('tutor_pro')}
+                className="rounded border border-slate-700 px-7 py-2 text-xs font-semibold text-slate-800 transition hover:bg-slate-900 hover:text-white disabled:opacity-50 dark:border-slate-400 dark:text-slate-200 dark:hover:bg-white dark:hover:text-slate-900"
+              >
+                {user?.role === 'tutor' && user?.plan === 'pro'
+                  ? 'Active Plan'
+                  : loadingPlan === 'tutor_pro'
+                  ? 'Redirecting...'
+                  : 'Upgrade Now'}
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </div>

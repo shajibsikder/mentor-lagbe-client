@@ -11,7 +11,6 @@ import {
   CheckCircle2,
   MapPin,
   Monitor,
-  ShieldCheck,
   Star,
   User as UserIcon,
 } from 'lucide-react';
@@ -209,7 +208,7 @@ export default function TuitionDetailsPage() {
               <div className="mt-4 grid grid-cols-2 gap-4 rounded-xl bg-slate-50 p-4 text-sm sm:grid-cols-3 dark:bg-slate-950/60">
                 <div>
                   <p className="text-xs text-slate-500">Monthly Fee</p>
-                  <p className="font-bold text-slate-900 dark:text-white">৳{tuition.monthlyFee}</p>
+                  <p className="font-bold text-slate-900 dark:text-white">${tuition.monthlyFee}</p>
                 </div>
                 <div>
                   <p className="text-xs text-slate-500">Schedule</p>
@@ -324,13 +323,8 @@ export default function TuitionDetailsPage() {
                 </div>
               )}
               <div>
-                <p className="flex items-center gap-1.5 font-bold text-slate-900 dark:text-white">
+                <p className="font-bold text-slate-900 dark:text-white">
                   {tuition.tutorName}
-                  {tutor?.plan === 'pro' && (
-                    <span title="Verified Pro Tutor">
-                      <ShieldCheck className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
-                    </span>
-                  )}
                 </p>
                 <p className="text-xs text-slate-500">{tuition.tutorEmail}</p>
               </div>

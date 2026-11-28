@@ -86,7 +86,7 @@ export default function StudentDashboardPage() {
                     {app.tuitionTitle}
                   </p>
                   <p className="text-xs text-slate-500">
-                    {app.subject} • ৳{app.monthlyFee}/mo • {app.preferredSchedule}
+                    {app.subject} • ${app.monthlyFee}/mo • {app.preferredSchedule}
                   </p>
                 </div>
                 <span

@@ -1,50 +1,49 @@
 import Link from 'next/link';
-import { GraduationCap, Mail, MapPin, Phone } from 'lucide-react';
+import { Mail, MapPin, Phone } from 'lucide-react';
 
 export function Footer() {
   return (
-    <footer className="border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
+    <footer className="border-t border-white/10 bg-[#082f4d] text-white">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-4">
           {/* Brand */}
           <div className="space-y-3">
-            <Link href="/" className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-600 text-white">
-                <GraduationCap className="h-5 w-5" />
-              </div>
-              <span className="text-xl font-bold text-slate-900 dark:text-white">
-                Mentor<span className="text-indigo-600 dark:text-indigo-400">Lagbe</span>
-              </span>
+            <Link href="/" className="inline-block">
+              <img
+                src="/mentor-logo.png"
+                alt="MentorLagbe"
+                className="h-9 w-auto object-contain"
+              />
             </Link>
-            <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+            <p className="text-sm leading-relaxed text-slate-300">
               Connecting dedicated students with verified tutors across Bangladesh and worldwide for
-              online & home mentorship.
+              online &amp; home mentorship.
             </p>
           </div>
 
           {/* Quick Links */}
           <div>
-            <h3 className="mb-3 text-sm font-semibold uppercase tracking-wider text-slate-900 dark:text-white">
+            <h3 className="mb-3 text-sm font-semibold uppercase tracking-wider text-white">
               Quick Links
             </h3>
-            <ul className="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+            <ul className="space-y-2 text-sm text-slate-300">
               <li>
-                <Link href="/" className="hover:text-indigo-600 dark:hover:text-indigo-400">
+                <Link href="/" className="transition hover:text-emerald-400">
                   Home
                 </Link>
               </li>
               <li>
-                <Link href="/tuitions" className="hover:text-indigo-600 dark:hover:text-indigo-400">
+                <Link href="/tuitions" className="transition hover:text-emerald-400">
                   Browse Tuitions
                 </Link>
               </li>
               <li>
-                <Link href="/pricing" className="hover:text-indigo-600 dark:hover:text-indigo-400">
-                  Pricing & Pro Plans
+                <Link href="/pricing" className="transition hover:text-emerald-400">
+                  Pricing &amp; Pro Plans
                 </Link>
               </li>
               <li>
-                <Link href="/sign-up" className="hover:text-indigo-600 dark:hover:text-indigo-400">
+                <Link href="/sign-up" className="transition hover:text-emerald-400">
                   Become a Tutor
                 </Link>
               </li>
@@ -53,20 +52,20 @@ export function Footer() {
 
           {/* Contact */}
           <div>
-            <h3 className="mb-3 text-sm font-semibold uppercase tracking-wider text-slate-900 dark:text-white">
+            <h3 className="mb-3 text-sm font-semibold uppercase tracking-wider text-white">
               Contact Us
             </h3>
-            <ul className="space-y-2.5 text-sm text-slate-600 dark:text-slate-400">
+            <ul className="space-y-2.5 text-sm text-slate-300">
               <li className="flex items-center gap-2">
-                <Mail className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
+                <Mail className="h-4 w-4 text-emerald-400" />
                 support@mentorlagbe.com
               </li>
               <li className="flex items-center gap-2">
-                <Phone className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
+                <Phone className="h-4 w-4 text-emerald-400" />
                 +880 1700-000000
               </li>
               <li className="flex items-center gap-2">
-                <MapPin className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
+                <MapPin className="h-4 w-4 text-emerald-400" />
                 Dhanmondi, Dhaka 1209
               </li>
             </ul>
@@ -74,7 +73,7 @@ export function Footer() {
 
           {/* Socials (with new X logo) */}
           <div>
-            <h3 className="mb-3 text-sm font-semibold uppercase tracking-wider text-slate-900 dark:text-white">
+            <h3 className="mb-3 text-sm font-semibold uppercase tracking-wider text-white">
               Follow Us
             </h3>
             <div className="flex items-center gap-3">
@@ -83,7 +82,7 @@ export function Footer() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="X (formerly Twitter)"
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-700 transition hover:border-indigo-600 hover:text-indigo-600 dark:border-slate-700 dark:text-slate-300"
+                className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/20 text-slate-200 transition hover:border-emerald-400 hover:text-emerald-400"
               >
                 {/* New X Logo */}
                 <svg className="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
@@ -95,7 +94,7 @@ export function Footer() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Facebook"
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-sm font-bold text-slate-700 transition hover:border-indigo-600 hover:text-indigo-600 dark:border-slate-700 dark:text-slate-300"
+                className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/20 text-sm font-bold text-slate-200 transition hover:border-emerald-400 hover:text-emerald-400"
               >
                 f
               </a>
@@ -104,7 +103,7 @@ export function Footer() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="LinkedIn"
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-sm font-bold text-slate-700 transition hover:border-indigo-600 hover:text-indigo-600 dark:border-slate-700 dark:text-slate-300"
+                className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/20 text-sm font-bold text-slate-200 transition hover:border-emerald-400 hover:text-emerald-400"
               >
                 in
               </a>
@@ -112,7 +111,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 border-t border-slate-200 pt-6 text-center text-sm text-slate-500 dark:border-slate-800 dark:text-slate-400">
+        <div className="mt-10 border-t border-white/10 pt-6 text-center text-sm text-slate-400">
           © 2026 MentorLagbe. All rights reserved.
         </div>
       </div>
