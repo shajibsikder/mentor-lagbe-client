@@ -3,7 +3,8 @@
 **MentorLagbe** is a full-stack role-based EdTech platform built with **Next.js (App Router)**, **Tailwind CSS**, **Express.js**, **MongoDB**, **JWT**, **ImgBB**, and **Stripe**. It connects qualified Tutors offering subject-wise tuition batches or 1-on-1 mentorship with Students looking for personalized academic guidance, while Admins moderate listings, user roles, and Stripe subscription payments.
 
 ## Live URL
-* **Live Site:** `<Add your Vercel Live URL after deployment>`
+* **Live Site:** https://mentor-lagbe-client-rv6j.vercel.app
+* **Backend API:** https://mentor-lagbe-server-three-weld.vercel.app
 
 ## Demo Credentials (Seeded)
 * **Admin:** `admin@mentorlagbe.com` / `Admin123!`
